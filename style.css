@@ -81,3 +81,8 @@ dialog img{display:block;width:100%;height:min(68dvh,64vw);object-fit:contain;ba
 @media(max-width:375px){nav{gap:9px;font-size:13px}.actions .btn{padding:10px;font-size:13px;gap:5px}.brand img{display:none}.info{padding:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.preview img{transition:none}}
 a svg{vertical-align:middle}.btn b{display:flex;align-items:center}
+.reach{display:grid;gap:14px;text-align:center;min-width:245px}
+.reach div a{color:var(--a);text-decoration:underline;text-underline-offset:4px}
+.actions{flex-wrap:wrap}
+@media(max-width:460px){.actions{gap:9px}.actions .btn{font-size:13px;gap:6px;padding:12px 10px}.reach{width:100%}}
+@media(max-width:365px){.actions .btn{width:100%}}
