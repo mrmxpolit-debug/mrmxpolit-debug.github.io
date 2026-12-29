@@ -28,3 +28,23 @@ modal.onkeydown=e=>{
   if(e.key==='ArrowLeft')prev.click();
 };
 modal.onclick=e=>{if(e.target===modal)modal.close()};
+
+const navigation = [...document.querySelectorAll('nav a')];
+function highlightSection() {
+  const nearEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+  const current = nearEnd ? navigation.at(-1) : navigation.filter(a =>
+    document.querySelector(a.hash).getBoundingClientRect().top <= 130
+  ).at(-1);
+  for (const a of navigation) {
+    if(a === current) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
+}
+addEventListener('scroll',highlightSection,{passive:true});
+highlightSection();
+
+// A GitHub README cannot set a cross-origin download attribute.
+if(new URLSearchParams(location.search).get('download') === 'resume'){
+  history.replaceState(null,'',location.pathname);
+  document.getElementById('download').click();
+}
